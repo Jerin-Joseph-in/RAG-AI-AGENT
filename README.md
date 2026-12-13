@@ -8,6 +8,19 @@ The Intelligent Document Assistant allows users to upload PDF documents and inte
 
 The system retrieves relevant information from a vector database before generating context-aware responses.
 
+## Live Demo
+
+[Launch Intelligent Document Assistant](https://rag-ai-agent.app.n8n.cloud/webhook/eec0b459-b6b2-46ab-862b-4b2b5601b9ad/chat)
+
+Experience the AI-powered RAG Document Assistant
+without any login or registration.
+
+### Access Control
+
+- Public Chat: Accessible to everyone.
+- Document Upload: Restricted to authenticated admin.
+- Document Retrieval: Powered by Supabase Vector Store.
+- AI Responses: Powered by Google Gemini.
 ## Key Features
 
 - Automated PDF ingestion and text extraction
