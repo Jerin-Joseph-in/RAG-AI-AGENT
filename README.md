@@ -1,114 +1,43 @@
-# Intelligent Document Assistant — RAG AI Agent
+# Intelligent Document Assistant — RAG AI Agent V2.0
 
-An AI-powered document question-answering system built using Retrieval-Augmented Generation (RAG), n8n, Google Gemini and Supabase.
+A learning-focused, no-code Retrieval-Augmented Generation (RAG) chatbot built with n8n, Google Gemini, Supabase and PostgreSQL. Upload a PDF directly in chat and ask questions about its contents.
 
-## Project Overview
+## Features
+- Direct PDF upload and upload confirmation
+- PDF text extraction, chunking and vector embeddings
+- Semantic retrieval and document-based answers
+- Automatic replacement of previous document vectors
+- Session-based PostgreSQL chat memory
+- Handling of unrelated questions in the demonstrated test
 
-The Intelligent Document Assistant allows users to upload PDF documents and interact with their content through a conversational AI chatbot.
+## Architecture
+![n8n workflow](images/workflow.jpg)
 
-The system retrieves relevant information from a vector database before generating context-aware responses.
+- Upload: Chat Trigger → IF → Extract from File → Supabase Vector Store → SQL cleanup → Edit Fields
+- Questions: Chat Trigger → IF → AI Agent → Supabase retrieval + Gemini → response
+- Memory: AI Agent ↔ PostgreSQL Chat Memory
 
-## Live Demo
+## Demonstration
+![PDF upload](images/upload.jpg)
+![Document Q&A](images/chat.jpg)
 
-[Launch Intelligent Document Assistant](https://rag-ai-agent.app.n8n.cloud/webhook/eec0b459-b6b2-46ab-862b-4b2b5601b9ad/chat)
+The local prototype was tested with a Golf Rules PDF. The replacement test returned one new document ID with 69 chunks, as reported during testing. An unrelated Sudoku question was rejected.
 
-Experience the AI-powered RAG Document Assistant
-without any login or registration.
+**Live deployment:** Not publicly hosted. n8n runs locally; Gemini and Supabase are cloud services. A recorded demo link can be added here after recording.
 
-### Access Control
+## Documentation
+[Project documentation (PDF)](RAG_Project_Documentation_V2.0.pdf)
 
-- Public Chat: Accessible to everyone.
-- Document Upload: Restricted to authenticated admin.
-- Document Retrieval: Powered by Supabase Vector Store.
-- AI Responses: Powered by Google Gemini.
-## Key Features
+## Local setup
+1. Install and start n8n locally.
+2. Create a Supabase project with pgvector, a `documents` table (id, content, metadata, embedding), and a compatible `match_documents` similarity-search function. Match the vector dimension to the embedding model.
+3. Configure Google Gemini, Supabase and PostgreSQL credentials in n8n. Configure PostgreSQL chat memory.
+4. Import the exported V2.0 workflow JSON (add your sanitized backup to this repository).
+5. Verify table names, credentials and model settings, then publish the workflow and open its local chat URL.
+6. Upload a PDF in chat and ask a question.
 
-- Automated PDF ingestion and text extraction
-- Document chunking and vector embeddings
-- Semantic similarity search
-- Retrieval-Augmented Generation (RAG)
-- AI-powered document question answering
-- Persistent conversational memory
-- Password-protected hosted chatbot
-- Database and workflow backup
+## Limitations
+This is a portfolio prototype, not a production service. Separate form upload compatibility, automatic memory reset, source citations, concurrent upload safety, failure recovery and backup restoration are not verified or are deferred. Never commit API keys, passwords, private documents or chat histories.
 
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| n8n | Workflow automation |
-| Google Gemini | AI response generation |
-| Gemini Embeddings | Text vectorization |
-| Supabase | Vector database |
-| pgvector | Semantic similarity search |
-| PostgreSQL | Conversational memory |
-| GitHub | Version control |
-
-## System Architecture
-
-```mermaid
-flowchart TD
-    A[PDF Upload] --> B[Text Extraction]
-    B --> C[Document Chunking]
-    C --> D[Gemini Embeddings]
-    D --> E[Supabase Vector Store]
-    F[User Question] --> G[AI Agent]
-    G <--> E
-    G <--> H[Google Gemini]
-    G <--> I[PostgreSQL Chat Memory]
-    G --> J[Context-Aware Response]
-```
-
-## How It Works
-
-### 1. Document Ingestion
-
-PDF documents are uploaded, processed, divided into chunks and converted into vector embeddings.
-
-### 2. Knowledge Retrieval
-
-Relevant document chunks are retrieved from Supabase based on semantic similarity to the user's question.
-
-### 3. AI Response Generation
-
-Google Gemini uses the retrieved information to generate context-aware answers.
-
-### 4. Conversational Memory
-
-PostgreSQL stores conversation history, allowing the chatbot to maintain context across multiple messages.
-
-## Security
-
-- Basic authentication for hosted chat
-- Secure credential management
-- SSL-enabled database connection
-- Separate private database backups
-
-## Testing
-
-- PDF ingestion: Passed
-- Document retrieval: Passed
-- AI response generation: Passed
-- Conversational memory: Passed
-- Hosted chatbot: Passed
-
-## Current Status
-
-Version 1.1 — Functional prototype.
-
-Database restore verification and permanent hosting are pending.
-
-## Future Enhancements
-
-- Multiple document management
-- Source citations
-- Custom chatbot interface
-- Improved document chunking
-- Permanent self-hosted deployment
-- Advanced user authentication
-
-## Author
-
-Jerin Joseph
-
-Built as a practical exploration of AI agents, workflow automation, vector databases and Retrieval-Augmented Generation.
+## Skills demonstrated
+RAG, embeddings, vector search, prompt-based document Q&A, SQL, PostgreSQL, n8n workflow automation and debugging.
